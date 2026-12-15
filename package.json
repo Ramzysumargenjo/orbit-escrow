@@ -1,0 +1,17 @@
+{
+  "name": "orbit-escrow",
+  "version": "0.1.0",
+  "description": "Milestone escrow on Stellar via native claimable balances with time predicates (testnet MVP for Stellar Hacks: Full Orbit)",
+  "main": "index.js",
+  "scripts": {
+    "demo": "node src/demo.js",
+    "start": "node src/server.js",
+    "test": "node --test test/escrow.test.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@stellar/stellar-sdk": "^17.5.0"
+  }
+}

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OrbitEscrow — milestone escrow on Stellar (testnet)</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:640px;margin:2rem auto;padding:0 1rem;line-height:1.5}
+input,button{width:100%;padding:.6rem;margin:.3rem 0;box-sizing:border-box}
+button{background:#111;color:#fff;border:0;border-radius:6px;cursor:pointer}
+pre{background:#f4f4f4;padding:1rem;overflow:auto;white-space:pre-wrap;word-break:break-all}
+.warn{background:#fff3cd;padding:.8rem;border-radius:6px}
+</style></head><body>
+<h1>OrbitEscrow</h1>
+<p>Lock testnet XLM for a contractor. They can claim after the release
+time; you can reclaim after the deadline. Enforced by Stellar claimable
+balances — no custodian, no custom contract.</p>
+<p class="warn">Testnet demo only. Never paste a mainnet secret key here.</p>
+<h2>Create escrow</h2>
+<input id="payerSecret" type="password" placeholder="Payer secret key (S…, testnet)">
+<input id="recipient" placeholder="Recipient public key (G…)">
+<input id="amount" type="number" value="10" min="0" step="any" placeholder="Amount XLM">
+<input id="releaseInSec" type="number" value="60" placeholder="Release in seconds">
+<input id="reclaimInSec" type="number" value="604800" placeholder="Reclaim in seconds">
+<button onclick="createEscrow()">Create escrow</button>
+<h2>Claim / reclaim</h2>
+<input id="claimerSecret" type="password" placeholder="Claimer secret key (S…, testnet)">
+<input id="balanceId" placeholder="Balance ID (72 hex)">
+<button onclick="claim()">Claim</button>
+<button onclick="status()">Check status</button>
+<pre id="out">Ready.</pre>
+<script>
+const out=document.getElementById('out');
+async function call(url,opts){out.textContent='Working…';
+  const r=await fetch(url,opts);out.textContent=JSON.stringify(await r.json(),null,2);}
+function createEscrow(){call('/api/escrow',{method:'POST',headers:{'content-type':'application/json'},
+  body:JSON.stringify({payerSecret:payerSecret.value,recipient:recipient.value,
+  amountXlm:amount.value,releaseInSec:+releaseInSec.value,reclaimInSec:+reclaimInSec.value})});}
+function claim(){call('/api/claim',{method:'POST',headers:{'content-type':'application/json'},
+  body:JSON.stringify({claimerSecret:claimerSecret.value,balanceId:balanceId.value})});}
+function status(){call('/api/status/'+balanceId.value.trim());}
+</script></body></html>
